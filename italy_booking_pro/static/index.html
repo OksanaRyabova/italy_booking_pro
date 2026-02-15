@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Italy Luxury Booking</title>
+    <style>
+    body { 
+        font-family: 'Georgia', serif; 
+        background: #fdfaf6; 
+        color: #2c2c2c; 
+        text-align: center; 
+        margin: 0; 
+        padding: 0; 
+    }
+    .hero { 
+        padding: 60px 20px; 
+        background: #fff; 
+        border-bottom: 2px solid #e7d8c9; 
+    }
+    h1 { 
+        font-size: 2.5rem; 
+        letter-spacing: -1px; 
+        margin: 0; 
+    }
+    .container { 
+        width: 90%; 
+        max-width: 600px; 
+        margin: 20px auto; 
+        background: white; 
+        padding: 25px; 
+        border-radius: 20px; 
+        box-shadow: 0 20px 40px rgba(0,0,0,0.05); 
+        box-sizing: border-box; 
+    }
+    input { 
+        width: 100%; 
+        padding: 15px; 
+        margin: 10px 0; 
+        border: 1px solid #e7d8c9; 
+        border-radius: 10px; 
+        box-sizing: border-box; 
+    }
+    button { 
+        background: #1a1a1a; 
+        color: #fff; 
+        border: none; 
+        padding: 15px 30px; 
+        border-radius: 10px; 
+        width: 100%; 
+        cursor: pointer; 
+        font-size: 1.1rem; 
+        transition: 0.3s;
+    }
+    button:hover { background: #d4af37; }
+
+    @media (max-width: 480px) {
+        h1 { font-size: 1.8rem; } /
+        .hero { padding: 40px 10px; }
+        .container { padding: 20px; }
+    }
+</style>
+</head>
+<body>
+    <div class="hero">
+        <h1>Benvenuti in Italia</h1>
+        <p>Эксклюзивное бронирование апартаментов</p>
+    </div>
+    <div class="container">
+        <h2>Забронировать номер</h2>
+        <input type="number" id="rid" placeholder="ID комнаты (напр. 1)">
+        <input type="datetime-local" id="s">
+        <input type="datetime-local" id="e">
+        <button onclick="book()">Забронировать</button>
+    </div>
+    <script>
+        async function book() {
+            const d = { room_id: document.getElementById('rid').value, start_time: document.getElementById('s').value, end_time: document.getElementById('e').value };
+            const r = await fetch('/bookings', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(d) });
+            const res = await r.json();
+            alert(res.message || res.detail);
+        }
+    </script>
+</body>
+</html>
